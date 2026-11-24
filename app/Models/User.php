@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -21,6 +22,17 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'student_status',
+        'avatar_path',
+        'bio',
+        'location',
+        'instagram',
+        'facebook',
+        'linkedin',
+        'tiktok',
+        'youtube',
+        'pending_name',
     ];
 
     /**
@@ -45,4 +57,17 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function isRole(string $role): bool
+    {
+        return $this->role === $role;
+    }
+
+    public function mentorSlots(): HasMany { return $this->hasMany(MentorSlot::class, 'mentor_id'); }
+    public function mentorRequests(): HasMany { return $this->hasMany(StudentMentorRequest::class, 'mentor_id'); }
+    public function studentRequests(): HasMany { return $this->hasMany(StudentMentorRequest::class, 'student_id'); }
+    public function mentorMaterials(): HasMany { return $this->hasMany(LearningMaterial::class, 'mentor_id'); }
+    public function mentorAssignments(): HasMany { return $this->hasMany(Assignment::class, 'mentor_id'); }
+    public function courses(): HasMany { return $this->hasMany(Course::class, 'mentor_id'); }
+    public function courseEnrollments(): HasMany { return $this->hasMany(CourseEnrollment::class, 'student_id'); }
 }

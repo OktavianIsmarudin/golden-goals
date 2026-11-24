@@ -8,7 +8,7 @@ class CinematicTest extends TestCase
 {
     public function test_home_displays_the_cinematic_story_and_room_assets(): void
     {
-        $this->get('/')
+        $this->get('/cinematic')
             ->assertOk()
             ->assertViewIs('cinematic')
             ->assertSee('Golden Goals — More Than a Score')

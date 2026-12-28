@@ -22,7 +22,7 @@ class AlumniDocumentController extends Controller
 
     public function download(AlumniDocument $document): StreamedResponse
     {
-        $disk = Storage::disk('local');
+        $disk = Storage::disk('s3');
         abort_unless($disk->exists($document->path), 404);
 
         return $disk->download($document->path, $document->original_name, [
@@ -47,7 +47,7 @@ class AlumniDocumentController extends Controller
         ]);
 
         $file = $request->file('file');
-        $path = Storage::disk('local')->putFileAs(
+        $path = Storage::disk('s3')->putFileAs(
             'alumni-documents',
             $file,
             Str::uuid().'.pdf'
@@ -71,7 +71,7 @@ class AlumniDocumentController extends Controller
 
     public function destroy(AlumniDocument $document): RedirectResponse
     {
-        $disk = Storage::disk('local');
+        $disk = Storage::disk('s3');
         if ($disk->exists($document->path) && ! $disk->delete($document->path)) {
             throw new RuntimeException('Dokumen alumni gagal dihapus dari penyimpanan privat.');
         }

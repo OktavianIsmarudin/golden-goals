@@ -12,7 +12,7 @@ ENV APP_ENV=production \
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git unzip libonig-dev libicu-dev libzip-dev \
-    && docker-php-ext-install -j"$(nproc)" mbstring intl zip opcache \
+    && docker-php-ext-install -j"$(nproc)" mbstring intl zip opcache pdo_mysql \
     && a2enmod rewrite headers \
     && printf 'Listen ${PORT}\n' > /etc/apache2/ports.conf \
     && rm -rf /var/lib/apt/lists/*

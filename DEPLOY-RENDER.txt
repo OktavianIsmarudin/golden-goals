@@ -1,4 +1,4 @@
-DEPLOY GOLDEN GOALS CINEMATIC KE RENDER FREE
+DEPLOY GOLDEN GOALS CINEMATIC KE RENDER
 
 Konfigurasi siap di Dockerfile, docker/, .dockerignore dan render.yaml.
 Proyek ini adalah root repository GitHub; jangan unggah seluruh workspace
@@ -8,17 +8,29 @@ YANG PERLU DIHUBUNGKAN
 1. Akun GitHub untuk menyimpan source code (default: repository privat).
 2. Akun Render untuk menjalankan aplikasi.
 3. Izinkan Render mengakses hanya repository proyek ini saat diminta.
+4. Sediakan MySQL remote yang menerima koneksi dari Render dan S3-compatible
+   object storage untuk PDF alumni. Jangan gunakan localhost untuk DB_HOST.
 Jangan mengirim password, OTP, token, atau isi .env ke chat.
 
 DEPLOY DENGAN BLUEPRINT
 Di Render pilih New > Blueprint, hubungkan repository proyek ini.
 Render membaca render.yaml di root repository.
-Pastikan layanan yang dibuat hanya golden-goals-cinematic, plan Free.
-Tidak ada database atau layanan berbayar pada Blueprint ini.
+Pastikan layanan yang dibuat hanya golden-goals-cinematic. Blueprint tidak
+membuat atau menanggung biaya database dan object storage eksternal.
 LARAVEL_APP_SECRET dibuat dan disimpan oleh Render, lalu diubah menjadi
 APP_KEY Laravel di entrypoint tanpa dicetak atau ditulis ke source.
 APP_URL dan ASSET_URL mengikuti RENDER_EXTERNAL_URL secara otomatis.
 Endpoint health check: /up. Port Apache mengikuti PORT dari Render.
+Isi variabel MySQL dan AWS/S3-compatible yang diminta Blueprint di dashboard
+Render sebelum deploy. Credential hanya disimpan di Environment Render:
+DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD,
+AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION, AWS_BUCKET,
+dan AWS_ENDPOINT (untuk provider non-AWS). Atur AWS_USE_PATH_STYLE_ENDPOINT
+menurut provider storage. Alumni PDF menggunakan disk S3 privat; file tidak
+disajikan sebagai URL publik.
+Entrypoint Docker menjalankan php artisan migrate --force sebelum Apache
+dimulai. Pastikan database MySQL dapat diakses; deploy akan gagal dengan jelas
+jika koneksi database tidak tersedia. Migration baru diterapkan otomatis.
 
 JIKA MEMAKAI NEW > WEB SERVICE SECARA MANUAL
 Runtime: Docker. Plan: Free. Dockerfile: ./Dockerfile. Context: .
@@ -28,7 +40,9 @@ Nama onrender.com mengikuti ketersediaan; URL sebenarnya baru bisa
 dipastikan setelah Render membuat layanan.
 
 PERILAKU PRODUKSI
-Laravel tetap berjalan penuh. Halaman tidak membutuhkan database.
+Portal alumni membutuhkan MySQL remote yang persisten untuk akun dan metadata
+PDF. PDF disimpan di object storage S3-compatible. Website marketing tetap
+dapat menampilkan halaman guest secara terpisah dari kebutuhan login alumni.
 HTTPS dipaksakan untuk URL Laravel pada APP_ENV=production.
 Session disimpan dalam cookie terenkripsi; cache file boleh hilang
 saat Render restart/tidur karena hanya data sementara.
@@ -37,8 +51,8 @@ produksi di dalam image. Video referensi tidak menjadi bagian proyek.
 
 BATAS FREE
 Layanan tidur setelah 15 menit tanpa trafik; cold start sekitar 1 menit.
-Filesystem Render tidak persisten. Jika nanti ada unggahan pengguna atau
-database, penyimpanannya harus dirancang terpisah.
+Filesystem Render tidak persisten. Database dan object storage harus tersedia
+secara terpisah dan bisa menimbulkan biaya sesuai provider.
 Tidak perlu membeli domain; Render menyediakan subdomain onrender.com.
 
 STATUS VALIDASI

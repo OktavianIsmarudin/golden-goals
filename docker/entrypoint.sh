@@ -20,6 +20,7 @@ mkdir -p bootstrap/cache storage/app/private storage/app/public \
     storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs
 
 php artisan config:cache --no-ansi
+php artisan migrate --force --no-ansi
 php artisan view:cache --no-ansi
 chown -R www-data:www-data storage bootstrap/cache
 

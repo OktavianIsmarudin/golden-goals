@@ -73,7 +73,7 @@ class AlumniPortalTest extends TestCase
 
     public function test_alumni_can_download_private_pdfs_but_only_admins_can_manage_them(): void
     {
-        Storage::fake('local');
+        Storage::fake('s3');
         $admin = AlumniAccount::create([
             'name' => 'Admin Alumni',
             'email' => 'admin@example.com',
@@ -95,7 +95,7 @@ class AlumniPortalTest extends TestCase
         ])->assertRedirect(route('alumni.admin.documents'));
 
         $document = AlumniDocument::firstOrFail();
-        Storage::disk('local')->assertExists($document->path);
+        Storage::disk('s3')->assertExists($document->path);
         $this->actingAs($admin, 'alumni')
             ->get(route('alumni.documents.download', $document))
             ->assertDownload('visa.pdf');

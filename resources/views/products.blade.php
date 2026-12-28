@@ -18,7 +18,7 @@
             <a href="{{ route('home') }}">BERANDA</a><i>|</i><a href="{{ route('about') }}">TENTANG KAMI</a><i>|</i><a
                 class="active" href="{{ route('products') }}">PRODUK</a><i>|</i><a
                 href="{{ route('home') }}#edukasi">VIDEO EDUKASI</a><i>|</i><a
-                href="{{ route('home') }}#berita">BERITA</a>
+                href="{{ route('home') }}#berita">INFO WHV</a>@include('partials.alumni-nav-link')
         </nav>
     </header>
     <main class="about-page">

@@ -18,8 +18,8 @@ class NetafarmTest extends TestCase
             ->assertSee('updateHeader', false)
             ->assertSee("classList.toggle('scrolled'", false)
             ->assertSee('TESTIMONI ALUMNI')
-            ->assertSee('Nama Alumni')
-            ->assertSee('PTE Preparation');
+            ->assertSee('Contoh Alumni 1')
+            ->assertSee('PTE WHV · Contoh');
     }
 
     public function test_about_page_contains_golden_goals_profile_sections(): void
@@ -38,9 +38,53 @@ class NetafarmTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('href="' . route('products') . '"', false);
+            ->assertSee('href="'.route('products').'"', false);
         $this->assertSame(3, substr_count($response->getContent(), 'class="product-open"'));
         $this->assertStringNotContainsString('Golden Community', $response->getContent());
+    }
+
+    public function test_homepage_shows_alumni_and_whv_sections_in_requested_order(): void
+    {
+        $content = $this->get('/')->assertOk()->getContent();
+        $sections = [
+            'id="testimoni"',
+            'id="komunitas-whv"',
+            'id="berita"',
+            'id="program-whv"',
+        ];
+        $positions = array_map(fn (string $section) => strpos($content, $section), $sections);
+
+        foreach ($positions as $position) {
+            $this->assertNotFalse($position);
+        }
+
+        $this->assertSame($positions, array_values(array_unique($positions)));
+        $this->assertSame($positions, collect($positions)->sort()->values()->all());
+        $this->assertStringContainsString('PTE WHV SIAP TEST [ONLINE]', $content);
+        $this->assertStringContainsString('PTE WHV PRIVATE', $content);
+        $this->assertStringContainsString('PTE WHV SIAP TEST [OFFLINE]', $content);
+        $this->assertStringNotContainsString('PTE PROSTUDY, SPONSOR 482, PR', $content);
+        $this->assertStringNotContainsString('PTE TERUPDATE', $content);
+        $this->assertStringNotContainsString('PTE PREPARATION', $content);
+        $this->assertStringNotContainsString('BANGUN KERJA SAMA', $content);
+    }
+
+    public function test_testimonials_have_six_scrollable_choices_and_update_the_detail_panel(): void
+    {
+        $content = $this->get('/')->assertOk()->getContent();
+
+        $this->assertSame(6, substr_count($content, 'class="testimonial-select"'));
+        $this->assertSame(6, substr_count($content, '<article class="testimonial-option'));
+        $this->assertStringContainsString('class="testimonial-list"', $content);
+        $this->assertStringContainsString('class="testimonial-detail"', $content);
+        $this->assertStringContainsString('alt="Foto contoh Contoh Alumni 1"', $content);
+        $this->assertStringContainsString('data-name="Contoh Alumni 6"', $content);
+        $this->assertSame(1, substr_count($content, 'aria-pressed="true"'));
+        $this->assertStringContainsString("testimonialDetail.querySelector('blockquote').textContent=button.dataset.quote", $content);
+
+        for ($number = 1; $number <= 6; $number++) {
+            $this->assertFileExists(public_path("images/alumni-placeholder-{$number}.svg"));
+        }
     }
 
     public function test_products_page_contains_full_catalog_and_detail_modal(): void

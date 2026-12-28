@@ -1,12 +1,15 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AccountController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\LearningController;
-use App\Http\Controllers\CourseController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AlumniAuthController;
+use App\Http\Controllers\AlumniDocumentController;
+use App\Http\Controllers\AlumniPasswordController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\LearningController;
 use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'netafarm')->name('home');
 Route::view('/netafarm', 'netafarm')->name('netafarm');
@@ -16,6 +19,30 @@ Route::view('/cinematic', 'cinematic')->name('cinematic');
 Route::get('/login', [AuthController::class, 'create'])->name('login');
 Route::post('/login', [AuthController::class, 'store'])->name('login.store');
 Route::post('/logout', [AuthController::class, 'destroy'])->middleware('auth')->name('logout');
+Route::prefix('alumni')->name('alumni.')->group(function () {
+    Route::get('/login', [AlumniAuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AlumniAuthController::class, 'login'])->middleware('throttle:6,1')->name('login.store');
+    Route::get('/register', [AlumniAuthController::class, 'showRegistration'])->name('register');
+    Route::post('/register', [AlumniAuthController::class, 'register'])->middleware('throttle:6,1')->name('register.store');
+
+    Route::get('/forgot-password', [AlumniPasswordController::class, 'requestForm'])->name('password.request');
+    Route::post('/forgot-password', [AlumniPasswordController::class, 'sendResetLink'])->middleware('throttle:6,1')->name('password.email');
+    Route::get('/reset-password/{token}', [AlumniPasswordController::class, 'resetForm'])->name('password.reset');
+    Route::post('/reset-password', [AlumniPasswordController::class, 'reset'])->middleware('throttle:6,1')->name('password.update');
+
+    Route::middleware('auth:alumni')->group(function () {
+        Route::post('/logout', [AlumniAuthController::class, 'logout'])->name('logout');
+
+        Route::get('/documents', [AlumniDocumentController::class, 'index'])->name('documents');
+        Route::get('/documents/{document}/download', [AlumniDocumentController::class, 'download'])->name('documents.download');
+
+        Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+            Route::get('/documents', [AlumniDocumentController::class, 'adminIndex'])->name('documents');
+            Route::post('/documents', [AlumniDocumentController::class, 'store'])->name('documents.store');
+            Route::delete('/documents/{document}', [AlumniDocumentController::class, 'destroy'])->name('documents.destroy');
+        });
+    });
+});
 Route::middleware('auth')->prefix('elearning')->name('elearning.')->group(function () {
     Route::redirect('/dashboard', '/elearning/courses')->name('dashboard');
     Route::get('/courses', [CourseController::class, 'index'])->name('courses');

@@ -69,6 +69,16 @@ dan pembuatan akun mentor/student oleh super admin. Dashboard mentor kini dapat
 membuat slot periode 10/25, menyetujui request student, mengubah status aktif/alumni,
 mengunggah materi gambar/video, serta membuat assignment dengan toleransi keterlambatan.
 Student dapat memilih mentor/periode dan mengirim jawaban tugas berupa teks, file, atau link.
+
+PORTAL ALUMNI
+Portal informasi alumni memakai login terpisah di /alumni/login; semua kolom
+pendaftaran wajib diisi. Email diperiksa format dan DNS domain-nya tanpa mengirim
+email verifikasi; pemeriksaan DNS tidak membuktikan inbox tertentu aktif atau
+dimiliki pendaftar. Pengiriman email tetap diperlukan untuk reset password.
+Admin pertama dapat mendaftar, lalu operator menjalankan
+php artisan alumni:make-admin email@contoh.com. Admin dapat mengunggah PDF di
+/alumni/admin/documents; file disimpan privat dan hanya dapat diunduh oleh akun
+alumni yang sudah login.
 Super admin memiliki halaman terpisah di /elearning/admin untuk membuat akun,
 memantau mentor, student, course, serta tugas yang dibuat mentor dan jumlah
 pengumpulannya. Setelah login, super admin otomatis diarahkan ke halaman ini,

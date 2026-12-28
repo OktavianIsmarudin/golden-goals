@@ -11,7 +11,7 @@
     <a class="header-logo" href="{{ route('home') }}"><img src="{{ asset('images/golden-goals-logo.png') }}" alt="Golden Goals"></a>
     <button class="menu-button" aria-label="Buka menu" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Navigasi">
-      <a href="{{ route('home') }}">BERANDA</a><i>|</i><a class="active" href="{{ route('about') }}">TENTANG KAMI</a><i>|</i><a href="{{ route('products') }}">PRODUK</a><i>|</i><a href="{{ route('home') }}#edukasi">VIDEO EDUKASI</a><i>|</i><a href="{{ route('home') }}#berita">BERITA</a>
+      <a href="{{ route('home') }}">BERANDA</a><i>|</i><a class="active" href="{{ route('about') }}">TENTANG KAMI</a><i>|</i><a href="{{ route('products') }}">PRODUK</a><i>|</i><a href="{{ route('home') }}#edukasi">VIDEO EDUKASI</a><i>|</i><a href="{{ route('home') }}#berita">INFO WHV</a>@include('partials.alumni-nav-link')
     </nav>
   </header>
   <main>

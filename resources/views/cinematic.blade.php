@@ -13,7 +13,7 @@
 </head>
 <body data-chapter="0">
   <div class="scroll-progress" aria-hidden="true"></div>
-  <header class="site-header"><a class="wordmark" href="#chapter-0">GOLDEN<span>GOALS<sup>®</sup></span></a><nav aria-label="Navigasi"><a href="#chapter-1">Visi</a><a href="#chapter-2">Ruang belajar</a><a href="#chapter-4" class="nav-contact">Mulai ↗</a></nav></header>
+  <header class="site-header"><a class="wordmark" href="#chapter-0">GOLDEN<span>GOALS<sup>®</sup></span></a><nav aria-label="Navigasi"><a href="#chapter-1">Visi</a><a href="#chapter-2">Ruang belajar</a><a href="#chapter-4" class="nav-contact">Mulai ↗</a>@include('partials.alumni-nav-link')</nav></header>
   <main>
     <div class="film-track">
       <div class="film-stage lab" id="explore">

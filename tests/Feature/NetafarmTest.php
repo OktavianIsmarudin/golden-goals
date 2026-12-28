@@ -12,7 +12,7 @@ class NetafarmTest extends TestCase
             ->assertOk()
             ->assertViewIs('netafarm')
             ->assertSee('Golden Goals — Belajar, Bertumbuh, Mendunia')
-            ->assertSee(asset('css/netafarm.css'), false)
+            ->assertSee(asset('css/netafarm.css').'?v='.filemtime(public_path('css/netafarm.css')), false)
             ->assertSee(asset('images/golden-goals-logo.png'), false)
             ->assertSee(asset('videos/golden-goals-hero.mp4'), false)
             ->assertSee('updateHeader', false)

@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Golden Goals — persiapan PTE, edukasi, dan komunitas untuk langkah globalmu.">
   <title>Golden Goals — Belajar, Bertumbuh, Mendunia</title>
-  <link rel="stylesheet" href="{{ asset('css/netafarm.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/netafarm.css') }}?v={{ filemtime(public_path('css/netafarm.css')) }}">
 </head>
 <body>
   <header class="site-header">
